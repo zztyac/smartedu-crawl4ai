@@ -1,0 +1,56 @@
+site:
+  base_url: "https://basic.smartedu.cn"
+  start_url: "https://basic.smartedu.cn/syncClassroom/auto"
+  material_version_url: "https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/national_lesson/teachingmaterials/version/data_version.json"
+  tag_url: "https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/tags/national_lesson_tag.json"
+  material_tree_hosts:
+    - "https://s-file-1.ykt.cbern.com.cn"
+    - "https://s-file-2.ykt.cbern.com.cn"
+  resource_detail_hosts:
+    - "https://s-file-1.ykt.cbern.com.cn"
+    - "https://s-file-2.ykt.cbern.com.cn"
+    - "https://s-file-3.ykt.cbern.com.cn"
+
+state:
+  profile_dir: ".state/smartedu-profile"
+  storage_state: ".state/smartedu-storage.json"
+
+auth:
+  sdp_app_id: "e5649925-441d-4a53-b525-51a2f1c4e0a8"
+  access_token_env: "SMARTEDU_ACCESS_TOKEN"
+  mac_key_env: "SMARTEDU_MAC_KEY"
+
+output:
+  root_dir: "D:/outputs/smartedu"
+  manifest: "manifest.jsonl"
+  preview: "preview.jsonl"
+  errors: "errors.jsonl"
+  checkpoint: "checkpoint.json"
+  probe_dir: "probe"
+
+crawler:
+  page_concurrency: 3
+  download_concurrency: 6
+  download_chunk_bytes: 1048576
+  request_delay_min: 0.5
+  request_delay_max: 1.5
+  retries: 3
+  timeout_seconds: 60
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/116 Safari/537.36"
+
+browser:
+  headless: false
+  viewport_width: 1368
+  viewport_height: 900
+  page_timeout_ms: 90000
+  delay_before_return_html: 4
+
+resources:
+  types:
+    coursewares: "课件"
+    lesson_plandesign: "教学设计"
+    learning_task: "学习任务单"
+    after_class_exercise: "课后练习"
+  prefer_pdf: true
+  save_detail_json: true
+  save_metadata_when_no_download: true
